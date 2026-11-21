@@ -56,3 +56,7 @@
 ## Структура проекта
 
 <img src="./assets/png/Project_pipeline.png">
+
+## Схема базы "сырых" данных
+
+<img src="./assets/png/raw_layout_schema_erd_tools.png">
