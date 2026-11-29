@@ -1,2 +1,5 @@
 pandas==3.0.6
 Requests==2.34.2
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+prefect==3.9.5
