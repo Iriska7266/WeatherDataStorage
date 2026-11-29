@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS public.cities
     PRIMARY KEY (city_id)
 );
 
-CREATE TABLE IF NOT EXISTS public.records
+CREATE TABLE IF NOT EXISTS public."records_open-meteo"
 (
     record_id integer NOT NULL GENERATED ALWAYS AS IDENTITY,
     record_datetime timestamp(0) without time zone NOT NULL,
@@ -26,29 +26,15 @@ CREATE TABLE IF NOT EXISTS public.records
     surface_pressure numeric(5, 1) NOT NULL,
     rainfall numeric(5, 1) NOT NULL,
     snowfall numeric(5, 1) NOT NULL,
+    city_id integer NOT NULL,
     PRIMARY KEY (record_id)
 );
 
-CREATE TABLE IF NOT EXISTS public.cities_records
-(
-    city_id integer NOT NULL,
-    record_id integer NOT NULL,
-    PRIMARY KEY (city_id, record_id)
-);
-
-ALTER TABLE IF EXISTS public.cities_records
-    ADD CONSTRAINT city_cities_records_fk FOREIGN KEY (city_id)
+ALTER TABLE IF EXISTS public."records_open-meteo"
+    ADD CONSTRAINT city_record_fk FOREIGN KEY (city_id)
     REFERENCES public.cities (city_id) MATCH SIMPLE
-    ON UPDATE CASCADE
-    ON DELETE CASCADE
-    NOT VALID;
-
-
-ALTER TABLE IF EXISTS public.cities_records
-    ADD CONSTRAINT record_cities_records_fk FOREIGN KEY (record_id)
-    REFERENCES public.records (record_id) MATCH SIMPLE
-    ON UPDATE CASCADE
-    ON DELETE CASCADE
+    ON UPDATE NO ACTION
+    ON DELETE NO ACTION
     NOT VALID;
 
 END;
