@@ -1,8 +1,8 @@
--- Database: WeatherDataStorage
+-- Database: WeatherRawDataLayout
 
--- DROP DATABASE IF EXISTS "WeatherDataStorage";
+-- DROP DATABASE IF EXISTS "WeatherRawDataLayout";
 
-CREATE DATABASE "WeatherDataStorage"
+CREATE DATABASE "WeatherRawDataLayout"
     WITH
     OWNER = postgres
     ENCODING = 'UTF8'
