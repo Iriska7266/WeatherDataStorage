@@ -17,7 +17,7 @@ class City(Base):
     longitude: Mapped[Decimal] = mapped_column(Numeric(9, 6))
     timezone: Mapped[str] = mapped_column(VARCHAR(6))
 
-    records: Mapped[list["Record"]] = relationship(back_populates="city")
+    records: Mapped[list["Record"]] = relationship(back_populates=lambda: Record.city)
 
 
 class Record(Base):
@@ -43,4 +43,4 @@ class Record(Base):
                                             )
                                         )
 
-    city: Mapped["City"] = relationship(back_populates="records")
+    city: Mapped["City"] = relationship(back_populates=City.records)
