@@ -3,6 +3,7 @@
 /venv/
 /private/
 /docs/
+*__pycache__
 
 *.csv
 .env
