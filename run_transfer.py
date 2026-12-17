@@ -60,7 +60,7 @@ def main() -> None:
     print("="*60)
     print("\n")
 
-    print(f"Total program execution time: {raw_time_delta + dds_time_delta + dm_time_delta} ms")
+    print(f"Total program execution time: {round(raw_time_delta + dds_time_delta + dm_time_delta, 3)} ms")
 
 
 if __name__ == "__main__":
