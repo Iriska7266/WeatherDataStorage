@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS public.cities
     latitude numeric(9, 6) NOT NULL,
     longitude numeric(9, 6) NOT NULL,
     timezone character varying(6) NOT NULL,
-    PRIMARY KEY (city_id)
+    PRIMARY KEY (city_id),
+    CONSTRAINT unique_city_name UNIQUE (city_name)
 );
 
 CREATE TABLE IF NOT EXISTS public."records_open-meteo"
