@@ -1,0 +1,58 @@
+services:
+  raw-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${LOGIN_POSTGRES:?Set LOGIN_POSTGRES in .env}
+      POSTGRES_PASSWORD: ${PASSWORD_POSTGRES:?Set PASSWORD_POSTGRES in .env}
+      POSTGRES_DB: ${RAW_DB_NAME:?Set RAW_DB_NAME in .env}
+    ports:
+      - "${RAW_POSTGRES_PORT:-54322}:5432"
+    volumes:
+      - raw-data:/var/lib/postgresql/data
+      - ./SQL/Raw_layout/raw_schema_init.sql:/docker-entrypoint-initdb.d/10-raw-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dds-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${LOGIN_POSTGRES:?Set LOGIN_POSTGRES in .env}
+      POSTGRES_PASSWORD: ${PASSWORD_POSTGRES:?Set PASSWORD_POSTGRES in .env}
+      POSTGRES_DB: ${DDS_DB_NAME:?Set DDS_DB_NAME in .env}
+    ports:
+      - "${DDS_POSTGRES_PORT:-54323}:5432"
+    volumes:
+      - dds-data:/var/lib/postgresql/data
+      - ./SQL/DDS_layout/dds_schema_init.sql:/docker-entrypoint-initdb.d/10-dds-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dm-db:
+    build:
+      context: .
+      dockerfile: dockerfile
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_DB: ${DM_DB_NAME:?Set DM_DB_NAME in .env}
+      CLICKHOUSE_USER: ${LOGIN_CLICKHOUSE:?Set LOGIN_CLICKHOUSE in .env}
+      CLICKHOUSE_PASSWORD: ${PASSWORD_CLICKHOUSE:-}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports:
+      - "${PORT_CLICKHOUSE:-8123}:8123"
+    volumes:
+      - dm-data:/var/lib/clickhouse
+      - dm-logs:/var/log/clickhouse-server
+
+volumes:
+  raw-data:
+  dds-data:
+  dm-data:
+  dm-logs:

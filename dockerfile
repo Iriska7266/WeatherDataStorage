@@ -1,11 +1,6 @@
 FROM clickhouse/clickhouse-server:latest
 
-# Задаём пользователя и пароль по умолчанию
-ENV CLICKHOUSE_USER=default
-ENV CLICKHOUSE_PASSWORD=1234
-ENV CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
-
-# Копируем скрипт инициализации витрины (он выполнится автоматически при первом старте)
-COPY star_db_init.sql /docker-entrypoint-initdb.d/
+# Compose supplies ClickHouse credentials and database name from .env.
+COPY SQL/DM_layout/DM_db_init_docker.sql /docker-entrypoint-initdb.d/10-dm-init.sql
 
 EXPOSE 8123 9000
