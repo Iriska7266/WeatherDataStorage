@@ -1,6 +1,5 @@
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy import Integer, LargeBinary, DateTime, VARCHAR, ForeignKey, Numeric
-from sqlalchemy.dialects.postgresql import TIMESTAMP
 from datetime import datetime
 from decimal import Decimal
 
@@ -63,7 +62,7 @@ class SatRecordsOpenMeteo(Base):
 
     hk_record: Mapped[bytes] = mapped_column(LargeBinary, ForeignKey("hub_records.hk_record"), primary_key=True)
     load_datetime: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
-    record_datetime: Mapped[datetime] = mapped_column(TIMESTAMP(timezone=False, precision=0))
+    record_datetime: Mapped[datetime] = mapped_column(DateTime(timezone=False))
     temperature: Mapped[Decimal] = mapped_column(Numeric(3, 1))
     humidity: Mapped[Decimal] = mapped_column(Numeric(3, 0))
     wind_speed: Mapped[Decimal] = mapped_column(Numeric(4, 1))
@@ -76,9 +75,3 @@ class SatRecordsOpenMeteo(Base):
     record_source: Mapped[str] = mapped_column(VARCHAR(100))
 
     hub_record: Mapped["HubRecords"] = relationship(back_populates="satellites")
-
-
-
-
-
-
